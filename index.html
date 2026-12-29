@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 輔助學習實驗成果</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>AI 輔助學習實驗成果</h1>
+    <p>行政統計學｜<span class="todo">［待填：姓名、學號］</span></p>
+  </header>
+
+  <nav>
+    <a href="#intro">實驗說明</a>
+    <a href="#task-a">任務 A｜中央極限定理模擬</a>
+    <a href="#chat">AI 對話紀錄</a>
+    <a href="#files">檔案下載</a>
+  </nav>
+
+  <h2 id="intro">實驗說明</h2>
+  <p>本頁為課程「AI 輔助學習實驗」的成果，我完成的是任務 A：配合課本第 8 章，用 AI 協助撰寫 Python 程式，實際執行擲骰子模擬，觀察樣本平均數的分配如何隨著每組擲骰次數改變，藉此說明中央極限定理。頁面上的數字與圖表都來自程式實際執行的輸出。</p>
+
+  <h2 id="task-a">任務 A｜中央極限定理模擬</h2>
+
+  <h3>模擬設定</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>項目</th><th>設定</th></tr>
+    <tr><td>母體</td><td>一顆公平骰子，點數 1～6 機率各為 1/6（理論平均 3.5，母體標準差約 1.708）</td></tr>
+    <tr><td>每組擲幾次</td><td>1 次、5 次、30 次三種條件</td></tr>
+    <tr><td>重複幾組</td><td>每種條件各 1,000 組</td></tr>
+    <tr><td>每組計算</td><td>該組點數的平均（樣本平均數）</td></tr>
+    <tr><td>工具</td><td>Python 3（NumPy 2.5、pandas 3.0、matplotlib 3.11）</td></tr>
+    <tr><td>亂數種子</td><td>2026（<code>numpy.random.default_rng(2026)</code>）</td></tr>
+  </table>
+  </div>
+
+  <h3>圖表</h3>
+  <figure>
+    <img src="figures/hist_compare.png" alt="每組擲 1、5、30 次的樣本平均數直方圖並排比較">
+    <figcaption>圖 1　三種條件並排比較（橫軸範圍相同）</figcaption>
+  </figure>
+  <div class="grid">
+    <figure><img src="figures/hist_n1.png" alt="每組擲 1 次的直方圖"><figcaption>圖 2　每組擲 1 次</figcaption></figure>
+    <figure><img src="figures/hist_n5.png" alt="每組擲 5 次的樣本平均數直方圖"><figcaption>圖 3　每組擲 5 次</figcaption></figure>
+    <figure><img src="figures/hist_n30.png" alt="每組擲 30 次的樣本平均數直方圖"><figcaption>圖 4　每組擲 30 次</figcaption></figure>
+  </div>
+
+  <h3>模擬結果摘要</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>每組擲次數</th><th>1,000 組平均數的平均</th><th>平均數的標準差</th><th>最小值</th><th>最大值</th><th>理論標準誤 σ/√n</th><th>落在 3～4 之間</th></tr>
+    <tr><td class="num">1</td><td class="num">3.456</td><td class="num">1.702</td><td class="num">1.00</td><td class="num">6.00</td><td class="num">1.708</td><td class="num">34.6%</td></tr>
+    <tr><td class="num">5</td><td class="num">3.495</td><td class="num">0.754</td><td class="num">1.40</td><td class="num">6.00</td><td class="num">0.764</td><td class="num">57.3%</td></tr>
+    <tr><td class="num">30</td><td class="num">3.505</td><td class="num">0.307</td><td class="num">2.47</td><td class="num">4.43</td><td class="num">0.312</td><td class="num">90.2%</td></tr>
+  </table>
+  </div>
+
+  <h3>我的解讀</h3>
+  <p><strong>每一筆觀察值代表什麼？</strong>圖上的每一筆代表一組的平均。</p>
+  <p><strong>中心在哪裡？</strong>中心大約在 3 到 4 之間，三張圖的平均分別是 3.456、3.495、3.505，都接近理論期望值 3.5。</p>
+  <p><strong>哪一張最集中？</strong>每組擲 30 次的最集中，這和大數法則相呼應。n=1 時，只要擲到 6，那組的平均就是 6；擲到 1 就是 1。單一極端值就能決定整組結果，所以分布很散。n=30 時，要讓平均變成 6，連續 30 次都必須剛好擲到 6，機率小到幾乎不可能；大多數時候高點數（5、6）和低點數（1、2）會互相抵銷，所以樣本平均大多擠在理論期望值 3.5 附近。</p>
+  <p><strong>形狀有什麼變化？</strong>n=1 時，1 到 6 出現的機會差不多，6 根長條高度相近，是矩形分布。n=30 時，中間（3.5 附近）最高、往兩邊快速下降，是鐘形分配。</p>
+
+  <h2 id="chat">AI 對話紀錄</h2>
+  <p><a href="#">AI 對話紀錄（分享連結）</a>　<span class="todo">［待填：把 href 換成對話分享連結］</span></p>
+
+  <h2 id="files">檔案下載</h2>
+  <ul>
+    <li><a href="clt_simulation.py">clt_simulation.py</a>：模擬與畫圖的程式碼</li>
+    <li><a href="run_output.txt">run_output.txt</a>：程式實際執行的輸出</li>
+    <li><a href="simulation_data.csv">simulation_data.csv</a>：3,000 組模擬資料（每組各次點數與平均點數）</li>
+    <li><a href="summary.csv">summary.csv</a>：各條件的統計摘要</li>
+  </ul>
+  <p><strong>如何重做：</strong>安裝 Python 3 與 <code>numpy</code>、<code>pandas</code>、<code>matplotlib</code>，執行 <code>python clt_simulation.py</code>，就會在同一個資料夾產生 CSV，並在 <code>figures</code> 資料夾產生圖片。因為固定了亂數種子，結果會完全相同。</p>
+
+  <footer>最後更新：2026-12-30</footer>
+</main>
+</body>
+</html>
